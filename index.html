@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smart Farming Assistant</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <b>🌾 Smart Farming</b>
+    <button id="helpBtn">📞 Help</button>
+  </header>
+  <main>
+    <section id="home">
+      <h1>Smart Farming Assistant</h1>
+      <p>The right crop and water advice for your land</p>
+      <img src="farm.png" alt="Farmers working in a field">
+      <button class="primary" id="startBtn">Get started</button>
+    </section>
+    <section id="quiz" hidden>
+      <progress id="progress" max="4"></progress>
+      <div class="emoji" id="icon"></div>
+      <h2 id="question"></h2>
+      <div id="options"></div>
+      <button class="link" id="backBtn">Back</button>
+    </section>
+    <section id="result" hidden>
+      <div class="emoji">🌱</div>
+      <h2 id="crop"></h2>
+      <p id="water"></p>
+      <p id="advice"></p>
+      <button class="primary" id="monitorBtn">Check crop health</button>
+      <button class="link" id="againBtn">Start again</button>
+    </section>
+    <section id="health" hidden>
+      <h2>Crop health</h2>
+      <div id="statusBox" class="statusbox"></div>
+      <p class="label">Device ID</p>
+      <input id="deviceId" placeholder="For example FARM-1001">
+      <button class="primary" id="readBtn">Check my crop</button>
+      <button class="link" id="demoBtn">Use demo readings</button>
+      <div id="readings" hidden>
+        <p class="row"><b>Soil moisture:</b><br><span id="mVal"></span></p>
+        <p class="row"><b>Soil pH:</b><br><span id="pVal"></span></p>
+        <p class="row"><b>Advice:</b><br><span id="hAdvice"></span></p>
+      </div>
+      <p id="healthMsg"></p>
+      <button class="link" id="healthBack">Back to my crop suggestion</button>
+    </section>
+    <section id="help" hidden>
+      <h2>Farmer help</h2>
+      <p><b>Kisan Call Centre</b><br><a href="tel:18001801551">1800-180-1551</a><br>6 AM to 10 PM</p>
+      <p><b>PM-KISAN helpline</b><br><a href="tel:155261">155261</a></p>
+      <p><b>Emergency</b><br><a href="tel:112">112</a></p>
+      <p><b>Nearest farm centre</b><br><a href="https://kvk.icar.gov.in" target="_blank">Find your Krishi Vigyan Kendra</a></p>
+      <button class="primary" id="closeBtn">Close</button>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
