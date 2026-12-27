@@ -3,20 +3,29 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Smart Farming Assistant</title>
+<title>KrishiMitra</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <header>
-    <b>🌾 Smart Farming</b>
+    <b>🌾 KrishiMitra</b>
     <button id="helpBtn">📞 Help</button>
   </header>
   <main>
     <section id="home">
-      <h1>Smart Farming Assistant</h1>
-      <p>The right crop and water advice for your land</p>
+      <h1>KrishiMitra</h1>
+      <p>Crop advice and crop monitoring for your land</p>
       <img src="farm.png" alt="Farmers working in a field">
       <button class="primary" id="startBtn">Get started</button>
+    </section>
+    <section id="choice" hidden>
+      <h2>What would you like to do?</h2>
+      <img class="pick" src="crops.png" alt="Farmer checking crops with a phone">
+      <div id="choices">
+        <button id="suggestBtn"><b>Crop suggestion</b><br><span>Get the best crop and water advice for your land</span></button>
+        <button id="watchBtn"><b>Monitor my crop</b><br><span>Check soil moisture and pH from your sensor</span></button>
+      </div>
+      <button class="link" id="choiceBack">Back</button>
     </section>
     <section id="quiz" hidden>
       <progress id="progress" max="4"></progress>
@@ -46,7 +55,7 @@
         <p class="row"><b>Advice:</b><br><span id="hAdvice"></span></p>
       </div>
       <p id="healthMsg"></p>
-      <button class="link" id="healthBack">Back to my crop suggestion</button>
+      <button class="link" id="healthBack">Back</button>
     </section>
     <section id="help" hidden>
       <h2>Farmer help</h2>

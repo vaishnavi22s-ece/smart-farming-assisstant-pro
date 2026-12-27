@@ -20,7 +20,7 @@ const need = { low: 'Low', medium: 'Medium', high: 'High' };
 let step = 0, answers = {}, lastScreen = 'home';
 
 function show(id) {
-  ['home','quiz','result','health','help'].forEach(s => $(s).hidden = s !== id);
+  ['home','choice','quiz','result','health','help'].forEach(s => $(s).hidden = s !== id);
 }
 
 function ask() {
@@ -62,11 +62,14 @@ function finish() {
 
 function start() { step = 0; answers = {}; ask(); }
 
-$('startBtn').onclick = start;
+$('startBtn').onclick = () => show('choice');
+$('suggestBtn').onclick = start;
+$('watchBtn').onclick = openMonitor;
+$('choiceBack').onclick = () => show('home');
 $('againBtn').onclick = start;
 $('backBtn').onclick = () => { if (step === 0) show('home'); else { step--; ask(); } };
 $('helpBtn').onclick = () => {
-  const open = ['home','quiz','result','health'].find(s => !$(s).hidden);
+  const open = ['home','choice','quiz','result','health'].find(s => !$(s).hidden);
   if (open) lastScreen = open;
   show('help');
 };
@@ -126,17 +129,18 @@ async function checkCrop(id) {
   }
 }
 
-$('monitorBtn').onclick = () => {
+function openMonitor() {
   $('readings').hidden = true;
   $('statusBox').textContent = 'No reading yet';
   $('statusBox').className = 'statusbox';
   $('healthMsg').textContent = '';
   show('health');
-};
+}
+$('monitorBtn').onclick = openMonitor;
 $('readBtn').onclick = () => {
   const id = $('deviceId').value.trim();
   if (!id) { $('healthMsg').textContent = 'Please enter your device ID.'; return; }
   checkCrop(id);
 };
 $('demoBtn').onclick = () => checkCrop('demo');
-$('healthBack').onclick = () => show('result');
+$('healthBack').onclick = () => show('choice');

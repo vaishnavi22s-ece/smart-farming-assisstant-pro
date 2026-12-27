@@ -44,3 +44,12 @@ main { margin-top: 12px; }
 html { scrollbar-gutter: stable; }
 main section { height: 640px; overflow-y: auto; }
 #home img { height: 300px; max-height: none; }
+
+
+/* Choice screen */
+#choices button { display: block; width: 100%; margin-top: 12px; padding: 16px; text-align: left; }
+#choices button:hover { border-color: #1f4d2b; background: #f3f7f1; }
+#choices span { color: #55634f; font-size: 14px; }
+#choice img.pick { height: 230px; max-height: none; }
+main img, #choice img.pick { object-fit: contain; }
+main img { background: #e4f3e6; }
